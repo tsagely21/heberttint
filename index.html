@@ -38,7 +38,7 @@
     --glow:#8fd0ff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{overflow-x:clip}
+  html{overflow-x:clip;background:#000}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
     background:var(--bg);color:var(--ink);
@@ -223,11 +223,15 @@
   footer a:hover{color:var(--ink);border-color:var(--ice)}
 
   /* sticky call on phones */
-  .dock{
-    position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;
-    display:none;justify-content:center;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  .dock{ /* black fade behind the button so iOS Safari tints its bottom toolbar black, not white */
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    padding:34px 14px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(to bottom,rgba(0,0,0,0),#000 45%);
+    display:none;justify-content:center;
+    transform:translateY(100%);visibility:hidden;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s linear .5s;
   }
-  .dock.show{transform:none}
+  .dock.show{transform:none;visibility:visible;transition-delay:0s}
   .dock .btn{width:100%;justify-content:center}
 
   /* scroll reveals */
