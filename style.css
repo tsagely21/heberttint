@@ -207,6 +207,10 @@ footer a:hover{color:var(--ink);border-color:var(--ice)}
 .short .bar{animation-delay:1.2s}
 .short .lede{animation-delay:1.2s}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.photos.two{grid-template-columns:repeat(2,1fr);max-width:860px;margin-inline:auto}
+.job + .job{padding-top:0}
+.job.end{text-align:center}
+.job.end .btn{margin:30px 0 18px}
 .photo{display:block;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--glass)}
 .photo img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .photo:hover img{transform:scale(1.03)}
@@ -244,7 +248,9 @@ footer a:hover{color:var(--ink);border-color:var(--ice)}
 }
 @media (max-width:640px){
   .brand .b1{display:none}
-  .photos{grid-template-columns:1fr}
+  /* phones: lead photo full width, the rest two across, a leftover one full width */
+  .photos,.photos.two{grid-template-columns:repeat(2,1fr);gap:10px}
+  .photo:first-child,.photo:last-child:nth-child(even){grid-column:span 2}
   .dock{display:flex}
   footer{padding-bottom:110px}
   .card{padding:22px 18px}
