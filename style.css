@@ -59,9 +59,12 @@ nav.scrolled{background:rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backd
 }
 .pill:hover{border-color:rgba(207,233,255,.35);background:rgba(255,255,255,.06)}
 .pill svg{width:14px;height:14px}
+.pill.big{gap:10px;padding:15px 28px;font-size:15px;color:var(--ice);border-color:rgba(207,233,255,.45);box-shadow:0 0 24px rgba(143,208,255,.16)}
+.pill.big:hover{border-color:var(--ice)}
+.pill.big svg{width:17px;height:17px}
 
 .links{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
-.links > a:first-child{font-size:13px;font-weight:500;color:var(--dim);padding:9px 0;transition:color .3s}
+.links > a:first-child{font-size:13px;font-weight:500;color:var(--ice);padding:9px 0;transition:color .3s}
 .links > a:first-child:hover{color:var(--ink)}
 
 /* ---------- hero ---------- */
@@ -116,7 +119,7 @@ nav.scrolled{background:rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backd
 .lede{margin-top:26px;color:var(--dim);font-size:clamp(15px,2vw,17px);font-weight:300;max-width:52ch;
   opacity:0;animation:fadeUp 1s 3.3s forwards}
 
-.cta{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;animation:fadeUp 1s 3.5s forwards}
+.cta{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;opacity:0;animation:fadeUp 1s 3.5s forwards}
 
 /* glossy button */
 .btn{
@@ -144,7 +147,7 @@ nav.scrolled{background:rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backd
 .btn small{font-weight:400;opacity:.6;margin-left:2px}
 @keyframes btnshine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
 
-.note{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.note{flex-basis:100%;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
 .note i{font-style:normal;color:var(--dim);margin:0 .6em}
 
 .scroll{position:absolute;bottom:26px;left:50%;width:1px;height:46px;transform:translateX(-50%);overflow:hidden;opacity:0;animation:fadeIn 1s 4.2s forwards}
