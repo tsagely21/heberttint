@@ -1,9 +1,10 @@
 # Hebert Tint: code map
 
-Static two-page site, no build step. Hosted on GitHub Pages from `main`; `CNAME` = heberttint.com (DNS on Cloudflare).
+Static three-page site, no build step. Hosted on GitHub Pages from `main`; `CNAME` = heberttint.com (DNS on Cloudflare).
 
-- `style.css` / `site.js`: shared by both pages (nav glass, call dock, scroll reveals, footer year).
+- `style.css` / `site.js`: shared by all pages (nav glass, call dock, scroll reveals, footer year).
 - `gallery.html`: short "Our Work" hero → one `.job` section per job (newest first) → "Want yours done?" call button; photos tap to enlarge in a `<dialog>`. Photos live in `gallery/` as 1200px-wide JPGs; blur or crop out plates. Phones: lead photo full width, rest two across.
+- `quote.html`: year/make/model + name/phone/email form → "we will be in touch" message. Posts to the `tint-quote` Edge Function in the `ezcustomz` Supabase project, which emails hebertblindtint@gmail.com via Resend (from the verified domain ezcustomz.co; allowed origins are heberttint.com only). No `.dock` here so it never covers the form.
 - `index.html`: home page. Sections: nav (brand + Gallery link + phone pill) → hero (script "Hebert", neon "TINT", call button) → "Why tint" 4 cards → contact strip (Call / Service area / Hours) → footer → `.dock` sticky call button on phones (≤640px).
 - Fonts: Great Vibes (script), Tilt Neon (TINT), Inter (body), from Google Fonts.
 - Mobile: `.script` size is `clamp(4rem,29vw,15rem)` so it fits 320px; `html`/`body` use `overflow-x:clip`. Re-check 320/360/390/430px for overflow after layout changes.

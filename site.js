@@ -5,7 +5,7 @@ const nav = document.getElementById('nav'), dock = document.getElementById('dock
 const onScroll = () => {
   const y = scrollY;
   nav.classList.toggle('scrolled', y > 20);
-  dock.classList.toggle('show', y > innerHeight * 0.7);
+  dock?.classList.toggle('show', y > innerHeight * 0.7);
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
